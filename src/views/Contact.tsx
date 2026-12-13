@@ -2,12 +2,12 @@
 
 import { useState, FormEvent } from 'react';
 import { Phone, Mail, MapPin, Clock, Navigation, Globe2 } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
 import { SITE, mapsEmbed, mapsLink, whatsappLink } from '../config/site';
 import { WhatsAppIcon } from '../components/MobileActionBar';
 
-export default function Contact() {
-  const { t } = useLanguage();
+type Copy = Record<'contactDescription' | 'address' | 'phone' | 'whatsapp' | 'email' | 'openingHours' | 'mondayFriday' | 'saturday' | 'sunday' | 'internationalPatients' | 'medicalStayInfo', string>;
+
+export default function Contact({ copy }: { copy: Copy }) {
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
   const [message, setMessage] = useState('');
@@ -27,7 +27,7 @@ export default function Contact() {
             <h1 className="text-[40px] leading-[1.05] sm:text-5xl lg:text-6xl">
               Rendez-vous au centre du lipœdème à Casablanca
             </h1>
-            <p className="mt-6 max-w-prose text-lg text-ink/75">{t('contactDescription')}</p>
+            <p className="mt-6 max-w-prose text-lg text-ink/75">{copy.contactDescription}</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <a href={`tel:${SITE.phone.e164}`} className="btn-primary w-full"><Phone size={18} /> {SITE.phone.display}</a>
@@ -43,30 +43,30 @@ export default function Contact() {
             <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="flex gap-4 py-5 group">
               <MapPin className="mt-1 shrink-0 text-rose-600" size={22} />
               <span>
-                <span className="block font-semibold">{t('address')}</span>
+                <span className="block font-semibold">{copy.address}</span>
                 <span className="block text-ink/75">{SITE.address.street}<br />{SITE.address.district}, {SITE.address.postalCode} {SITE.address.city}, Maroc</span>
                 <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-rose-700 group-hover:underline"><Navigation size={14} /> Itinéraire Google Maps</span>
               </span>
             </a>
             <a href={`tel:${SITE.phone.e164}`} className="flex gap-4 py-5">
               <Phone className="mt-1 shrink-0 text-rose-600" size={22} />
-              <span><span className="block font-semibold">{t('phone')}</span><span className="text-ink/75">{SITE.phone.display}</span></span>
+              <span><span className="block font-semibold">{copy.phone}</span><span className="text-ink/75">{SITE.phone.display}</span></span>
             </a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex gap-4 py-5">
               <span className="mt-1 shrink-0 text-[#1FA855]"><WhatsAppIcon /></span>
-              <span><span className="block font-semibold">{t('whatsapp')}</span><span className="text-ink/75">{SITE.whatsapp.display}</span></span>
+              <span><span className="block font-semibold">{copy.whatsapp}</span><span className="text-ink/75">{SITE.whatsapp.display}</span></span>
             </a>
             <a href={`mailto:${SITE.email}`} className="flex gap-4 py-5">
               <Mail className="mt-1 shrink-0 text-rose-600" size={22} />
-              <span><span className="block font-semibold">{t('email')}</span><span className="text-ink/75">{SITE.email}</span></span>
+              <span><span className="block font-semibold">{copy.email}</span><span className="text-ink/75">{SITE.email}</span></span>
             </a>
             <div className="flex gap-4 py-5">
               <Clock className="mt-1 shrink-0 text-rose-600" size={22} />
               <span>
-                <span className="block font-semibold">{t('openingHours')}</span>
-                <span className="block text-ink/75">{t('mondayFriday')}</span>
-                <span className="block text-ink/75">{t('saturday')}</span>
-                <span className="block text-ink/75">{t('sunday')}</span>
+                <span className="block font-semibold">{copy.openingHours}</span>
+                <span className="block text-ink/75">{copy.mondayFriday}</span>
+                <span className="block text-ink/75">{copy.saturday}</span>
+                <span className="block text-ink/75">{copy.sunday}</span>
               </span>
             </div>
           </address>
@@ -117,7 +117,7 @@ export default function Contact() {
       </section>
 
       <p className="container mx-auto pb-14 text-sm text-ink/60">
-        {t('internationalPatients')} {t('medicalStayInfo')}
+        {copy.internationalPatients} {copy.medicalStayInfo}
       </p>
     </>
   );

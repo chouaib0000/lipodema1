@@ -1,4 +1,5 @@
 import { PageHero, Section, SectionHead, Prose, Checklist, Steps, Callout, CtaBand, TextLink } from '../components/ui';
+import SelfTest from '../components/SelfTest';
 
 const CONFUSIONS = [
   { name: 'L’obésité', text: 'alors que la graisse du lipœdème est localisée et résiste aux régimes.' },
@@ -62,6 +63,13 @@ export default function Diagnostic() {
       </Section>
 
       <Section>
+        <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <SectionHead title="Faut-il consulter ?" intro="Sept questions simples, à remplir chez vous avant de prendre rendez-vous." />
+          <SelfTest />
+        </div>
+      </Section>
+
+      <Section tone="mist">
         <SectionHead title="Comment se déroule la consultation" intro="Comptez 45 à 60 minutes. Consultation en français, en arabe ou en anglais, dossier confidentiel." />
         <Steps
           items={[
@@ -89,7 +97,7 @@ export default function Diagnostic() {
         />
       </Section>
 
-      <Section tone="mist">
+      <Section>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 lg:items-center">
           <div>
             <SectionHead title="Vous vivez loin de Casablanca ?" />

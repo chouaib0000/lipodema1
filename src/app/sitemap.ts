@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { ROUTES } from '../seo/routes';
 import { GUIDE } from '../content/guide';
 import { SITE, pageUrl } from '../config/site';
-import { VIDEOS, PAGE_VIDEOS } from '../content/videos';
+import { VIDEOS, PAGE_VIDEOS, MEDICAL_REVIEW_DATE } from '../content/videos';
 
 export const dynamic = 'force-static';
 
@@ -13,11 +13,12 @@ const IMAGES: Record<string, string[]> = {
   ...Object.fromEntries(GUIDE.filter((a) => a.image).map((a) => [`/guide/${a.slug}`, [a.image as string]])),
 };
 
+// `lastModified` must be a real date: Google ignores it when every deploy marks every page as new.
+// After editing a page, set `updated` on its entry in src/seo/routes.ts.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   return ROUTES.map((r) => ({
     url: pageUrl(r.path),
-    lastModified: r.article ? new Date(r.article.updated) : now,
+    lastModified: r.article ? new Date(r.article.updated) : new Date(r.updated ?? MEDICAL_REVIEW_DATE),
     changeFrequency: r.changefreq,
     priority: r.priority,
     images: (IMAGES[r.path] ?? []).map((i) => SITE.url + encodeURI(i)),

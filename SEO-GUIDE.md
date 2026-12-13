@@ -40,7 +40,10 @@ read the full content without running JavaScript.
 | Title / meta description of each page | `src/seo/routes.ts` |
 | Home page FAQ (also sent to Google as FAQ schema) | `src/seo/faq.ts` |
 | Structured data (MedicalClinic, Physician, MedicalCondition, MedicalProcedure, FAQ, Breadcrumb) | `src/seo/schema.ts` |
-| Adding a new page | create `src/app/<slug>/page.tsx` (copy an existing one) **and** add it to `src/seo/routes.ts` – the sitemap updates itself |
+| Adding a new page | create `src/app/(fr)/<slug>/page.tsx` (copy an existing one) **and** add it to `src/seo/routes.ts` – the sitemap updates itself |
+| Date of the last real change to a page (sitemap `lastmod`) | `updated` on its entry in `src/seo/routes.ts` |
+| Self-questionnaire questions | `src/content/self-test.ts` |
+| Scroll animations (GSAP) | `src/components/GsapReveal.tsx` |
 | Redirects, security & cache headers | `next.config.mjs` |
 | Ad / marketing tags (GTM, Meta Pixel, TikTok, Google Ads) | `src/config/site.ts` → `tracking` – paste the ID, rebuild |
 

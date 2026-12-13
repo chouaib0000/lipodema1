@@ -5,6 +5,9 @@ import { getArticle } from '../content/guide';
 import { Section, CtaBand, Checklist, References } from '../components/ui';
 import { MEDICAL_REFERENCES } from '../content/references';
 import { arForFr } from '../content/guide-ar';
+import { IMAGE_SIZES } from '../content/image-sizes';
+import { SELF_TEST } from '../content/self-test';
+import SelfTest from '../components/SelfTest';
 import { SITE } from '../config/site';
 
 const fmt = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -16,7 +19,7 @@ export default function GuideArticle({ article: a }: { article: Article }) {
     <>
       <article>
         <header className="bg-mist border-b border-rose-100">
-          <div className="container mx-auto pt-8 pb-12 lg:py-16 max-w-4xl fade-in">
+          <div className="container mx-auto pt-8 pb-12 lg:py-16 max-w-4xl">
             <h1 className="text-[36px] leading-[1.08] sm:text-5xl lg:text-[56px]">{a.title}</h1>
             <p className="mt-5 text-[17px] lg:text-lg leading-relaxed text-ink/75">{a.intro}</p>
             <div className="mt-6 flex items-center gap-3 text-sm text-ink/65">
@@ -54,7 +57,7 @@ export default function GuideArticle({ article: a }: { article: Article }) {
             </p>
 
             {a.image && (
-              <img src={a.image} alt={a.imageAlt ?? ''} loading="lazy" decoding="async" className="mt-10 w-full rounded-3xl object-cover max-h-[520px] bg-rose-50" />
+              <img src={a.image} {...IMAGE_SIZES[a.image]} alt={a.imageAlt ?? ''} loading="lazy" decoding="async" className="mt-10 w-full rounded-3xl object-cover max-h-[520px] bg-rose-50" />
             )}
 
             <div className="mt-10 space-y-12">
@@ -64,7 +67,8 @@ export default function GuideArticle({ article: a }: { article: Article }) {
                   {s.paragraphs?.map((p) => (
                     <p key={p.slice(0, 40)} className="mt-4 text-[17px] leading-[1.8] text-ink/80">{p}</p>
                   ))}
-                  {s.list && <div className="mt-5"><Checklist items={s.list} /></div>}
+                  {s.list === SELF_TEST && <div className="mt-6"><SelfTest /></div>}
+                  {s.list && s.list !== SELF_TEST && <div className="mt-5"><Checklist items={s.list} /></div>}
                   {s.table && (
                     <div className="mt-6 -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
                       <table className="w-full min-w-[520px] text-left text-[15px] rounded-2xl overflow-hidden ring-1 ring-rose-100">

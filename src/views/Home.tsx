@@ -1,10 +1,9 @@
-'use client';
-
 import Link from 'next/link';
-import { useState } from 'react';
-import { Check, ChevronDown, MapPin, Phone, Clock, Navigation } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
-import Lightbox from '../components/Lightbox';
+import { Check, MapPin, Phone, Clock, Navigation } from 'lucide-react';
+import { t } from '../i18n/t';
+import LightboxButton from '../components/LightboxButton';
+import PhotoGallery from '../components/PhotoGallery';
+import WalScene from '../components/WalScene';
 import VideoPlayer from '../components/VideoPlayer';
 import { WhatsAppIcon } from '../components/MobileActionBar';
 import { SITE, mapsLink, whatsappLink } from '../config/site';
@@ -76,32 +75,26 @@ const FACTS: [string, string][] = [
 ];
 
 export default function Home() {
-  const { t } = useLanguage();
-  const [gallery, setGallery] = useState<null | { images: string[]; label: string; index: number }>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const open = (images: string[], label: string, index = 0) => setGallery({ images, label, index });
-
   return (
     <>
       {/* ───────── Hero ───────── */}
       <section className="relative overflow-hidden bg-mist">
         <div className="container mx-auto grid gap-10 pt-10 pb-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16 lg:py-20">
-          <div className="fade-in">
-            <p data-hero className="text-sm font-semibold text-rose-700">Centre dédié au lipœdème depuis 2015 · Casablanca</p>
+          <div>
+            <p className="text-sm font-semibold text-rose-700">Centre dédié au lipœdème depuis 2015 · Casablanca</p>
             <h1 className="mt-4 text-[42px] leading-[1.02] sm:text-6xl lg:text-[76px]">
               Traitement du lipœdème au Maroc
             </h1>
-            <p data-hero className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink/80">
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink/80">
               Le Dr Tawfik Sefrioui traite le lipœdème des jambes et des bras par liposuccion WAL Bodyjet 3D avec micro-canules, sous anesthésie locale, dans son centre de Casablanca.
             </p>
-            <div data-hero className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn-primary">Prendre rendez-vous</Link>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-ghost">
                 <span className="text-[#1FA855]"><WhatsAppIcon /></span> Poser une question sur WhatsApp
               </a>
             </div>
-            <dl data-hero className="mt-10 grid grid-cols-3 gap-4 border-t border-rose-200/70 pt-6 max-w-[34rem]">
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-rose-200/70 pt-6 max-w-[34rem]">
               <div>
                 <dt className="text-xs text-ink/60">Centre ouvert en</dt>
                 <dd className="mt-1 font-serif text-2xl sm:text-3xl text-ink">2015</dd>
@@ -119,9 +112,14 @@ export default function Home() {
 
           {/* The arch echoes Casablanca's Moorish doorways and frames the surgeon */}
           <figure className="relative mx-auto w-full max-w-[420px] lg:max-w-[460px] lg:mr-0">
+            <svg viewBox="0 0 400 500" className="pointer-events-none absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] lg:-inset-6 lg:h-[calc(100%+3rem)] lg:w-[calc(100%+3rem)]" fill="none" aria-hidden="true" preserveAspectRatio="none">
+              <path data-arch pathLength="100" strokeDasharray="100" d="M1 499V200A199 199 0 0 1 399 200V499" stroke="#D2708D" strokeWidth="1.5" />
+            </svg>
             <div data-hero-photo className="relative isolate [transform:translateZ(0)] aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-rose-100 ring-1 ring-rose-200">
               <img
                 src={SITE.heroImage}
+                srcSet={SITE.heroSrcSet}
+                sizes={SITE.heroSizes}
                 alt="Dr Tawfik Sefrioui, chirurgien spécialiste du lipœdème à Casablanca"
                 width="800"
                 height="930"
@@ -129,7 +127,7 @@ export default function Home() {
                 className="h-full w-full object-cover object-[50%_30%]"
               />
             </div>
-            <figcaption data-hero-card className="absolute -bottom-5 left-4 right-4 sm:left-auto sm:right-[-12px] sm:max-w-[280px] rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-18px_rgba(46,16,24,0.35)]">
+            <figcaption className="absolute -bottom-5 left-4 right-4 sm:left-auto sm:right-[-12px] sm:max-w-[280px] rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-18px_rgba(46,16,24,0.35)]">
               <span className="block font-serif text-xl text-ink">Dr Tawfik Sefrioui</span>
               <span className="block text-[13px] text-ink/70">George Washington University (USA) · pionnier de la liposuccion WAL au Maroc</span>
             </figcaption>
@@ -154,11 +152,12 @@ export default function Home() {
             ))}
           </ul>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-rose-700">
+            <Link href="/guide/diagnostic-lipoedeme-test/#questionnaire" className="underline underline-offset-4 decoration-rose-300 hover:decoration-rose-700">Faire le questionnaire en 7 questions</Link>
             <Link href="/maladie" className="underline underline-offset-4 decoration-rose-300 hover:decoration-rose-700">Comprendre le lipœdème</Link>
             <Link href="/diagnostic" className="underline underline-offset-4 decoration-rose-300 hover:decoration-rose-700">Comment se fait le diagnostic</Link>
           </div>
         </div>
-        <button type="button" onClick={() => open(['/2027/1.webp', ...LEGS], 'Stades du lipœdème et résultats')} className="group text-left">
+        <LightboxButton images={['/2027/1.webp', ...LEGS]} label="Stades du lipœdème et résultats" className="group text-left">
           <img
             src="/2027/1.webp"
             alt="Les stades du lipœdème des jambes : du stade 1 au stade 3"
@@ -169,27 +168,27 @@ export default function Home() {
             className="w-full rounded-3xl ring-1 ring-rose-100"
           />
           <span className="mt-3 block text-sm text-ink/60 group-hover:text-rose-700">Évolution du lipœdème des jambes, du stade 1 au stade 3 — agrandir</span>
-        </button>
+        </LightboxButton>
       </section>
 
       {/* ───────── WAL technique ───────── */}
       <section className="bg-rose-950 text-rose-50">
         <div className="container mx-auto py-16 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <div>
-              <h2 className="text-4xl lg:text-5xl text-white">La liposuccion WAL Bodyjet 3D, sous anesthésie locale</h2>
-              <p className="mt-5 text-lg text-rose-100/85 max-w-prose">{t('understandingText2')}</p>
-              <Link href="/wal" className="btn mt-8 bg-white text-rose-900 hover:bg-rose-50">Découvrir la technique WAL</Link>
-            </div>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
-              {BENEFITS.map((b) => (
-                <li key={b.title} className="border-t border-white/15 py-5">
-                  <h3 className="font-serif text-2xl text-white">{b.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-rose-100/80">{b.text}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="max-w-3xl">
+            <h2 className="text-4xl text-white lg:text-6xl">La liposuccion WAL Bodyjet 3D, sous anesthésie locale</h2>
+            <p className="mt-5 max-w-prose text-lg text-rose-100/85">Un jet d’eau stérile pulsé décolle la graisse du lipœdème avant de l’aspirer avec des micro-canules. Le geste est plus doux qu’une liposuccion classique et respecte les vaisseaux lymphatiques.</p>
           </div>
+
+          <WalScene />
+
+          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {BENEFITS.map((b) => (
+              <li key={b.title} className="border-t border-white/15 py-5">
+                <h3 className="font-serif text-2xl text-white">{b.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-rose-100/80">{b.text}</p>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-14 overflow-x-auto rounded-3xl bg-white/5 ring-1 ring-white/10">
             <table className="w-full min-w-[560px] text-left text-[15px]">
@@ -217,6 +216,7 @@ export default function Home() {
               </tbody>
             </table>
           </div>
+          <Link href="/wal" className="btn mt-8 bg-white text-rose-900 hover:bg-rose-50">Découvrir la technique WAL</Link>
         </div>
       </section>
 
@@ -226,7 +226,7 @@ export default function Home() {
           <div>
             <span className="eyebrow-rule" />
             <h2 className="text-4xl lg:text-5xl">{t('massageTitle')}</h2>
-            <p className="mt-4 max-w-prose text-lg text-ink/75">{t('massageDescription')}</p>
+            <p className="mt-4 max-w-prose text-lg text-ink/75">Des patientes traitées au centre par liposuccion WAL Bodyjet 3D, photographiées avant et après.</p>
           </div>
           <div className="flex gap-3">
             <Link href="/resultats" className="btn-ghost">{t('seeAllResults')}</Link>
@@ -238,16 +238,8 @@ export default function Home() {
           { label: 'Lipœdème des bras', images: ARMS },
         ].map((g) => (
           <div key={g.label} className="mt-10">
-            <h3 className="font-sans text-base font-semibold text-ink">{g.label} <span className="font-normal text-ink/50">· {g.images.length} photos</span></h3>
-            <div className="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 no-scrollbar lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible">
-              {g.images.slice(0, 4).map((src, i) => (
-                <button key={src} type="button" onClick={() => open(g.images, g.label, i)}
-                  className="snap-start shrink-0 w-[72%] sm:w-[44%] lg:w-auto overflow-hidden rounded-2xl bg-rose-50 ring-1 ring-rose-100">
-                  <img src={src} alt={`${g.label} – avant / après liposuccion WAL, photo ${i + 1}`} loading="lazy" decoding="async"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
-                </button>
-              ))}
-            </div>
+            <h3 className="font-sans text-base font-semibold text-ink">{g.label}</h3>
+            <div className="mt-4"><PhotoGallery images={g.images} label={`${g.label}, avant / après liposuccion WAL`} limit={4} /></div>
           </div>
         ))}
         <p className="mt-6 text-sm text-ink/55">Photos de patientes publiées avec leur accord. Les résultats varient d’une personne à l’autre.</p>
@@ -257,6 +249,7 @@ export default function Home() {
       <section className="bg-mist">
         <div className="container mx-auto py-16 lg:py-24 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:items-center">
           <img
+            data-unveil
             src="/please use this folder/doctor photo in surgary.webp"
             alt="Le Dr Tawfik Sefrioui pendant une liposuccion WAL sous anesthésie locale"
             width="982"
@@ -290,9 +283,10 @@ export default function Home() {
           <h2 className="text-4xl lg:text-5xl">Votre parcours au centre</h2>
           <p className="mt-4 text-lg text-ink/75">De la première question jusqu’au suivi, une seule équipe vous accompagne à Casablanca.</p>
         </div>
-        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-12 hidden h-0.5 bg-rose-200 lg:block" aria-hidden="true"><div data-steps-line className="h-full origin-left bg-rose-600" /></div>
+        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="relative border-t-2 border-rose-200 pt-6">
+            <li key={s.title} className="border-t-2 border-rose-200 pt-6 lg:border-t-0">
               <span className="font-serif text-5xl text-rose-300">{i + 1}</span>
               <h3 className="mt-2 font-serif text-2xl">{s.title}</h3>
               <p className="mt-2 text-[15px] text-ink/75">{s.text}</p>
@@ -382,24 +376,15 @@ export default function Home() {
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-whatsapp mt-6"><WhatsAppIcon /> Poser ma question</a>
           </div>
           <div className="divide-y divide-rose-200 border-y border-rose-200">
-            {homeFaq.map((f, i) => {
-              const isOpen = openFaq === i;
-              return (
-                <div key={f.q}>
-                  <h3 className="font-sans">
-                    <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen}
-                      className="flex w-full items-start justify-between gap-4 py-5 text-left text-[17px] font-semibold text-ink">
-                      {f.q}
-                      <ChevronDown size={20} className={`mt-0.5 shrink-0 text-rose-600 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                    </button>
-                  </h3>
-                  {/* Kept in the DOM (hidden) so crawlers read every answer */}
-                  <div hidden={!isOpen} className="pb-6 pr-8 text-ink/80">
-                    <p>{f.a}</p>
-                  </div>
-                </div>
-              );
-            })}
+            {homeFaq.map((f, i) => (
+              <details key={f.q} open={i === 0} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                  <h3 className="font-sans text-[17px] font-semibold leading-snug text-ink">{f.q}</h3>
+                  <span className="text-2xl leading-none text-rose-600 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-3 pr-8 text-ink/80">{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -431,6 +416,7 @@ export default function Home() {
           </div>
         </div>
         <img
+          data-unveil
           src="/2028/1.webp"
           alt="Bloc opératoire du Centre Lipœdème Maroc à Casablanca"
           width="982"
@@ -440,16 +426,6 @@ export default function Home() {
           className="w-full max-w-md mx-auto aspect-square object-cover rounded-[28px]"
         />
       </section>
-
-      {gallery && (
-        <Lightbox
-          images={gallery.images}
-          index={gallery.index}
-          label={gallery.label}
-          onIndex={(index) => setGallery({ ...gallery, index })}
-          onClose={() => setGallery(null)}
-        />
-      )}
     </>
   );
 }

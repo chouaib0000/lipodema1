@@ -17,6 +17,7 @@ export interface RouteMeta {
   kind: PageKind;
   priority: number;     // sitemap
   changefreq: 'weekly' | 'monthly' | 'yearly';
+  updated?: string;     // last real content change (YYYY-MM-DD), used in the sitemap
   image?: string;
   lang?: 'fr' | 'ar' | 'en' | 'es';                      // default 'fr'
   alternates?: { hreflang: string; path: string }[]; // language versions of the same page
@@ -36,6 +37,7 @@ const HOME_ALTERNATES = [
 export const ROUTES: RouteMeta[] = [
   {
     path: '/',
+    updated: '2026-12-13',
     title: 'Lipœdème Maroc – Traitement à Casablanca | Dr Sefrioui',
     description: 'Centre du lipœdème au Maroc depuis 2015 : liposuccion WAL Bodyjet 3D sous anesthésie locale à Casablanca par le Dr Tawfik Sefrioui. Prenez rendez-vous.',
     breadcrumb: 'Accueil',
@@ -94,6 +96,7 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: '/diagnostic',
+    updated: '2026-12-13',
     title: 'Diagnostic du lipœdème à Casablanca | Lipœdème Maroc',
     description: 'Comment diagnostiquer un lipœdème ? Examen clinique, signes à reconnaître et consultation spécialisée au Centre Lipœdème Maroc à Casablanca.',
     breadcrumb: 'Diagnostic',
@@ -112,6 +115,7 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: '/wal',
+    updated: '2026-12-13',
     title: 'Liposuccion WAL Bodyjet 3D pour lipœdème | Casablanca',
     description: 'Liposuccion WAL (assistée par jet d’eau) avec micro-canules sous anesthésie locale : technique douce qui préserve les lymphatiques. Pratiquée à Casablanca.',
     breadcrumb: 'Liposuccion WAL',

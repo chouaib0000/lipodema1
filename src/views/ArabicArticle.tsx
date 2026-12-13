@@ -4,6 +4,7 @@ import type { ArArticle } from '../content/guide-ar';
 import { AR_GUIDE } from '../content/guide-ar';
 import { Section } from '../components/ui';
 import { WhatsAppIcon } from '../components/MobileActionBar';
+import { IMAGE_SIZES } from '../content/image-sizes';
 import { MEDICAL_REFERENCES } from '../content/references';
 import { SITE, whatsappLink } from '../config/site';
 
@@ -46,7 +47,7 @@ export default function ArabicArticle({ article: a }: { article: ArArticle }) {
               </ul>
             </aside>
 
-            {a.image && <img src={a.image} alt={a.imageAlt ?? ''} loading="lazy" decoding="async" className="mt-10 w-full rounded-3xl object-contain max-h-[480px] bg-white" />}
+            {a.image && <img src={a.image} {...IMAGE_SIZES[a.image]} alt={a.imageAlt ?? ''} loading="lazy" decoding="async" className="mt-10 w-full rounded-3xl object-contain max-h-[480px] bg-white" />}
 
             <div className="mt-10 space-y-12">
               {a.sections.map((s) => (

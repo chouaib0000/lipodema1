@@ -5,10 +5,33 @@ import { Menu, X, ChevronDown, Phone, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import NavLink from './NavLink';
-import { useLanguage } from '../contexts/LanguageContext';
+import type { Alternates } from '../seo/alternates';
 import LanguageSwitcher from './LanguageSwitcher';
 import { SITE, mapsLink, whatsappLink } from '../config/site';
 import { CHROME, LANG_HOME, langFromPath } from '../i18n/chrome';
+
+// Menu labels live here (not in the translations file) to keep the header bundle small.
+const LABELS = {
+  lipoedema: 'Lipœdème',
+  lipoedemaDiseases: 'La maladie',
+  diagnostic: 'Diagnostic',
+  treatment: 'Traitement',
+  walLiposuction: 'Liposuccion WAL',
+  drTawfik: 'Dr Sefrioui',
+  journey: 'Parcours',
+  publications: 'Publications scientifiques',
+  results: 'Résultats',
+  center: 'Le centre',
+  clinic: 'Le Cabinet',
+  services: 'Séjour médical',
+  testimonials: 'Témoignages',
+  patientJourney: 'Parcours patiente',
+  guide: 'Guide',
+  news: 'Actualités',
+  home: 'Accueil',
+  contact: 'Contact',
+};
+const t = (k: string) => LABELS[k as keyof typeof LABELS] ?? k;
 
 type Item = { to: string; key: string };
 type Group = { key: string; items: Item[] };
@@ -41,7 +64,7 @@ const SINGLE: Item[] = [
 function Brand({ home = '/' }: { home?: string }) {
   return (
     <Link href={home} className="flex items-center gap-3 shrink-0" aria-label="Centre Lipœdème Maroc – accueil">
-      <img src={SITE.logo} alt="" width="56" height="56" className="h-11 w-11 xl:h-14 xl:w-14 object-contain" />
+      <img src="/img/logo-192.webp" alt="" width="56" height="56" className="h-11 w-11 xl:h-14 xl:w-14 object-contain" />
       <span className="leading-tight">
         <span className="block font-serif text-[19px] xl:text-[22px] font-semibold text-ink">Lipœdème Maroc</span>
         <span className="block text-[11px] xl:text-xs text-rose-700 font-medium">Dr Tawfik Sefrioui · Casablanca</span>
@@ -50,13 +73,12 @@ function Brand({ home = '/' }: { home?: string }) {
   );
 }
 
-export default function Header() {
+export default function Header({ alternates }: { alternates: Alternates }) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const pathname = usePath();
-  const { t } = useLanguage();
   const lang = langFromPath(pathname);
   const local = lang === 'fr' ? null : CHROME[lang];
 
@@ -93,7 +115,7 @@ export default function Header() {
 
   return (
     <>
-    <header className={`fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75 pt-[env(safe-area-inset-top)] transition-[transform,box-shadow] duration-300 ${hidden && !open ? '-translate-y-full xl:translate-y-0' : 'translate-y-0'} ${scrolled ? 'shadow-[0_1px_0_rgba(46,16,24,0.08),0_8px_24px_-16px_rgba(46,16,24,0.3)]' : 'border-b border-rose-100'}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-xl pt-[env(safe-area-inset-top)] transition-[transform,box-shadow] duration-300 ${hidden && !open ? '-translate-y-full xl:translate-y-0' : 'translate-y-0'} ${scrolled ? 'shadow-[0_1px_0_rgba(46,16,24,0.08),0_8px_24px_-16px_rgba(46,16,24,0.3)]' : 'border-b border-rose-100'}`}>
       {/* Desktop info bar: local signals (address + phone) visible on every page */}
       <div className="hidden xl:block bg-plum-900 text-plum-100 text-[13px]">
         <div className="container mx-auto flex h-9 items-center justify-between gap-6">
@@ -106,7 +128,7 @@ export default function Header() {
             <a href={`tel:${SITE.phone.e164}`} className="flex items-center gap-2 font-semibold text-white">
               <Phone size={14} aria-hidden="true" /> {SITE.phone.display}
             </a>
-            <LanguageSwitcher variant="dark" />
+            <LanguageSwitcher alternates={alternates} variant="dark" />
           </div>
         </div>
       </div>
@@ -198,7 +220,7 @@ export default function Header() {
               <a href={`tel:${SITE.phone.e164}`} className="btn-primary w-full"><Phone size={18} /> {local.call} <span dir="ltr">{SITE.phone.display}</span></a>
               <a href={whatsappLink(local.waMessage)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full">{local.whatsapp}</a>
             </div>
-            <div className="mt-6" dir="ltr"><LanguageSwitcher /></div>
+            <div className="mt-6" dir="ltr"><LanguageSwitcher alternates={alternates} /></div>
           </nav>
         ) : (
         <nav className="container mx-auto pt-2" aria-label="Menu mobile">
@@ -248,7 +270,7 @@ export default function Header() {
           <p className="mt-6 text-sm text-ink/70">
             {SITE.address.street}, {SITE.address.district}, {SITE.address.city}
           </p>
-          <div className="mt-6"><LanguageSwitcher /></div>
+          <div className="mt-6"><LanguageSwitcher alternates={alternates} /></div>
         </nav>
         )}
       </div>

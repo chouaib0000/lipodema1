@@ -9,6 +9,8 @@ const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // 404 page with its own <html>: there is one root layout per language, so no shared one
+  experimental: { globalNotFound: true },
 
   async redirects() {
     return [

@@ -113,11 +113,6 @@
 .ba-range::-moz-range-track { background: transparent; }
 
 /* App feel ------------------------------------------------------------- */
-.page-enter { animation: pageEnter 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-@keyframes pageEnter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
 /* Pressed state on touch, like native buttons */
 .btn:active, .btn-primary:active, .btn-ghost:active, .btn-whatsapp:active { transform: scale(0.97); }
 @media (hover: none) {

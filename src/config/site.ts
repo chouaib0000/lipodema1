@@ -54,6 +54,8 @@ export const SITE = {
   ogImage: '/og/lipoedeme-maroc-fr.jpg',
   ogImageAr: '/og/lipoedeme-maroc-ar.jpg',
   heroImage: '/img/dr-tawfik-sefrioui.webp',
+  heroSrcSet: '/img/dr-tawfik-sefrioui-480.webp 480w, /img/dr-tawfik-sefrioui.webp 800w',
+  heroSizes: '(min-width: 1024px) 460px, (min-width: 460px) 420px, calc(100vw - 40px)',
   doctorPhoto: '/2028/5.webp',
   ga: ['G-98XDWC6P0Q', 'G-F46EC384N2'],
 

@@ -61,7 +61,8 @@ const clinic = {
 };
 
 const doctor = {
-  '@type': 'Physician',
+  // Person as well: jobTitle, alumniOf, worksFor and knowsAbout are Person properties
+  '@type': ['Physician', 'Person'],
   '@id': ID.doctor,
   name: SITE.doctor,
   alternateName: ['Tawfik Sefrioui', 'Pr Tawfik Sefrioui', 'Dr Sefrioui'],

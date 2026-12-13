@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePath } from './usePath';
-import { getRoute } from '../seo/routes';
+import type { Alternates } from '../seo/alternates';
 import { langFromPath, LANG_HOME, type SiteLang } from '../i18n/chrome';
 
 const LANGS: { code: SiteLang; label: string; name: string }[] = [
@@ -16,17 +16,16 @@ const LANGS: { code: SiteLang; label: string; name: string }[] = [
  * Each language is a real, indexable page (no half-translated pages): the button opens
  * the same page in that language when it exists, otherwise that language's home page.
  */
-export default function LanguageSwitcher({ variant = 'light' }: { variant?: 'light' | 'dark' }) {
+export default function LanguageSwitcher({ alternates, variant = 'light' }: { alternates: Alternates; variant?: 'light' | 'dark' }) {
   const path = usePath();
   const current = langFromPath(path);
-  const alternates = getRoute(path).alternates ?? [];
   const dark = variant === 'dark';
 
   return (
     <div className={`inline-flex items-center rounded-full p-0.5 ${dark ? 'bg-white/10' : 'bg-rose-50'}`} role="group" aria-label="Langue / اللغة / Language">
       {LANGS.map((l) => {
         const active = current === l.code;
-        const href = alternates.find((a) => a.hreflang === l.code)?.path ?? LANG_HOME[l.code];
+        const href = alternates[path]?.[l.code] ?? LANG_HOME[l.code];
         return (
           <Link
             key={l.code}

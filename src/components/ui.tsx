@@ -26,7 +26,7 @@ export function Section({ tone = 'white', id, className = '', children }: { tone
 export function SectionHead({ title, intro, dark = false, center = false }: { title: ReactNode; intro?: ReactNode; dark?: boolean; center?: boolean }) {
   return (
     <div className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
-      <span className={`block h-px w-10 mb-5 ${dark ? 'bg-rose-300' : 'bg-rose-400'} ${center ? 'mx-auto' : ''}`} />
+      <span className={`eyebrow-rule ${dark ? 'bg-rose-300' : 'bg-rose-400'} ${center ? 'mx-auto' : ''}`} />
       <h2 className={`text-[32px] leading-[1.1] sm:text-4xl lg:text-5xl ${dark ? 'text-white' : ''}`}>{title}</h2>
       {intro && <p className={`mt-4 text-[17px] lg:text-lg ${dark ? 'text-rose-100/80' : 'text-ink/75'}`}>{intro}</p>}
     </div>
@@ -58,7 +58,7 @@ export function PageHero({
   return (
     <section className="bg-mist border-b border-rose-100">
       <div className={`container mx-auto pt-8 pb-12 lg:py-20 grid gap-10 ${image ? 'lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16' : ''}`}>
-        <div className="fade-in">
+        <div>
           <h1 className="text-[38px] leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h1>
           {intro && <p className="mt-5 max-w-[38rem] text-[17px] lg:text-lg leading-relaxed text-ink/75">{intro}</p>}
           {children}

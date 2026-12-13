@@ -39,7 +39,7 @@ export default function MobileActionBar() {
       className="xl:hidden fixed inset-x-0 bottom-0 z-40 border-t border-rose-100/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <ul className={`mx-auto grid max-w-xl grid-cols-5 items-end px-2 ${ar ? 'font-arabic' : ''}`} style={{ paddingLeft: 'max(0.5rem, env(safe-area-inset-left))', paddingRight: 'max(0.5rem, env(safe-area-inset-right))' }}>
+      <ul className={`mx-auto grid max-w-xl grid-cols-5 items-end px-1 ${ar ? 'font-arabic' : ''}`} style={{ paddingLeft: 'max(0.25rem, env(safe-area-inset-left))', paddingRight: 'max(0.25rem, env(safe-area-inset-right))' }}>
         {tabs.map((t, i) =>
           t === null ? (
             <li key="wa" className="flex justify-center">
@@ -58,7 +58,7 @@ export default function MobileActionBar() {
               <Link
                 href={t.href}
                 aria-current={t.match(path) ? 'page' : undefined}
-                className={`flex h-[58px] flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors active:scale-95 ${t.match(path) ? 'text-rose-700' : 'text-ink/55'}`}
+                className={`flex h-[58px] flex-col items-center justify-center gap-1 whitespace-nowrap text-[10.5px] font-semibold tracking-tight min-[400px]:text-[11px] transition-colors active:scale-95 ${t.match(path) ? 'text-rose-700' : 'text-ink/55'}`}
               >
                 <t.Icon size={22} strokeWidth={t.match(path) ? 2.4 : 1.8} aria-hidden="true" />
                 {t.label}

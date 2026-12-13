@@ -1,4 +1,5 @@
 import { PageHero, Section, SectionHead, Prose, FeatureGrid, Checklist, CtaBand, TextLink } from '../components/ui';
+import WalScene from '../components/WalScene';
 import PhotoGallery from '../components/PhotoGallery';
 
 const LEGS = [
@@ -62,6 +63,11 @@ export default function WAL() {
             />
           </div>
         </div>
+      </Section>
+
+      <Section tone="dark">
+        <SectionHead dark title="Comment agit le jet d’eau" />
+        <WalScene />
       </Section>
 
       <Section tone="mist">

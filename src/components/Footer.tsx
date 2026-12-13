@@ -7,6 +7,7 @@ import { SITE, mapsLink, whatsappLink } from '../config/site';
 import { usePath } from './usePath';
 import { CHROME, langFromPath } from '../i18n/chrome';
 import LanguageSwitcher from './LanguageSwitcher';
+import type { Alternates } from '../seo/alternates';
 
 const LINKS = [
   { to: '/maladie', label: 'Qu’est-ce que le lipœdème ?' },
@@ -36,7 +37,7 @@ const ABOUT = [
   { to: '/en', label: 'English – Lipedema surgery Morocco' },
 ];
 
-function LocalFooter({ lang }: { lang: 'ar' | 'en' | 'es' }) {
+function LocalFooter({ lang, alternates }: { lang: 'ar' | 'en' | 'es'; alternates: Alternates }) {
   const c = CHROME[lang];
   return (
     <footer className={`bg-plum-950 text-plum-100 ${lang === 'ar' ? 'font-arabic' : ''}`} dir={c.dir} lang={lang}>
@@ -52,7 +53,7 @@ function LocalFooter({ lang }: { lang: 'ar' | 'en' | 'es' }) {
             <ul className="space-y-3 text-sm">
               {c.nav.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-white">{l.label}</Link></li>)}
             </ul>
-            <div className="mt-6" dir="ltr"><LanguageSwitcher variant="dark" /></div>
+            <div className="mt-6" dir="ltr"><LanguageSwitcher alternates={alternates} variant="dark" /></div>
           </nav>
           <address className="not-italic text-sm space-y-4">
             <p className={`text-xl text-white ${lang === 'ar' ? 'font-bold' : 'font-serif'}`}>{c.find}</p>
@@ -78,9 +79,9 @@ function LocalFooter({ lang }: { lang: 'ar' | 'en' | 'es' }) {
   );
 }
 
-export default function Footer() {
+export default function Footer({ alternates }: { alternates: Alternates }) {
   const lang = langFromPath(usePath());
-  if (lang !== 'fr') return <LocalFooter lang={lang} />;
+  if (lang !== 'fr') return <LocalFooter lang={lang} alternates={alternates} />;
   return (
     <footer className="bg-plum-950 text-plum-100">
       <div className="container mx-auto py-16 lg:py-20">

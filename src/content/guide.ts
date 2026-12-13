@@ -2,6 +2,7 @@
 // Each article is rendered at /guide/<slug>/ with Article + FAQ structured data.
 // Medical content written for patients; reviewed-by attribution points to the doctor.
 
+import { SELF_TEST } from './self-test';
 import type { FaqItem } from '../seo/faq';
 
 export interface GuideSection {
@@ -569,15 +570,7 @@ export const GUIDE: GuideArticle[] = [
     sections: [
       {
         h2: 'Petit questionnaire avant de consulter',
-        list: [
-          'Vos jambes (ou vos bras) sont-elles nettement plus fortes que le reste du corps ?',
-          'La graisse s’arrête-t-elle aux chevilles ou aux poignets, pieds et mains restant fins ?',
-          'Avez-vous mal quand on appuie sur la peau ?',
-          'Avez-vous facilement des bleus ?',
-          'Vos jambes sont-elles lourdes en fin de journée ?',
-          'La graisse résiste-t-elle aux régimes et au sport ?',
-          'Une femme de votre famille a-t-elle la même silhouette ?',
-        ],
+        list: SELF_TEST,
       },
       {
         h2: 'Comment le médecin pose le diagnostic',
@@ -592,7 +585,7 @@ export const GUIDE: GuideArticle[] = [
       { q: 'Comment les médecins déterminent-ils le stade d’un lipœdème ?', a: 'Par l’examen de la peau et du tissu graisseux : peau lisse avec petits nodules (stade 1), peau irrégulière (stade 2), amas et replis (stade 3), puis lymphœdème associé (stade 4).' },
     ],
     published: '2026-10-10',
-    updated: '2026-10-10',
+    updated: '2026-12-13',
     related: ['stades-du-lipoedeme', 'lipoedeme-ou-cellulite', 'quel-medecin-consulter-lipoedeme-maroc'],
   },
   {

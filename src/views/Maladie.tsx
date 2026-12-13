@@ -1,6 +1,4 @@
-'use client';
-
-import { useLanguage } from '../contexts/LanguageContext';
+import { t } from '../i18n/t';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { PageHero, Section, SectionHead, Prose, Checklist, CtaBand, TextLink, Figure, FaqList, References } from '../components/ui';
@@ -36,8 +34,6 @@ const TYPES = [
 ];
 
 export default function Maladie() {
-  const { t } = useLanguage();
-
   const stages = [
     { n: 1, title: t('stage1'), text: t('stage1Description') },
     { n: 2, title: t('stage2'), text: t('stage2Description') },
